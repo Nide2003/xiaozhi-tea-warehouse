@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>白茶仓储环境监测系统 系统说明文档</title>
+<style>
+@page { size: A4; margin: 2.5cm; }
+* { box-sizing: border-box; }
+body { margin:0; padding:24px 0; background:#e9e9e9; color:#000;
+  font-family:"宋体", SimSun, "Songti SC", serif; font-size:12pt; line-height:1.5; }
+.page { width:21cm; min-height:29.7cm; margin:0 auto 20px; padding:2.5cm;
+  background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.15); }
+p { margin:0; text-indent:2em; text-align:justify; }
+h1.doc-title { font-family:"黑体", SimHei, sans-serif; font-size:18pt; font-weight:bold;
+  text-align:center; margin:0 0 18pt; }
+p.subtitle { text-indent:0; text-align:center; font-family:"楷体", KaiTi, serif;
+  font-size:12pt; margin:0 0 12pt; }
+p.cover-first { margin-top:140pt; font-size:16pt; }
+p.cover-info { text-indent:0; text-align:center; font-size:14pt; margin:4pt 0; }
+h2 { font-family:"黑体", SimHei, sans-serif; font-size:16pt; font-weight:bold;
+  margin:14pt 0 6pt; page-break-after:avoid; }
+h3 { font-family:"黑体", SimHei, sans-serif; font-size:14pt; font-weight:bold;
+  margin:11pt 0 5pt; page-break-after:avoid; }
+h4 { font-family:"黑体", SimHei, sans-serif; font-size:12pt; font-weight:bold;
+  margin:9pt 0 4pt; page-break-after:avoid; }
+h2.toc-title { text-align:center; margin:0 0 12pt; }
+ul.toc { list-style:none; padding-left:0; margin:0; }
+ul.toc ul { list-style:none; padding-left:2em; margin:2pt 0 6pt; }
+ul.toc li { margin:3pt 0; text-indent:0; }
+ul.toc a { color:#000; text-decoration:none; }
+ul.toc a:hover { text-decoration:underline; }
+p.caption { text-indent:0; text-align:center; font-size:10.5pt; margin:6pt 0 3pt;
+  page-break-after:avoid; }
+p.log { text-indent:0; font-size:10.5pt; line-height:1.25; margin:1pt 0;
+  font-family:Consolas, "Courier New", monospace; white-space:pre-wrap; }
+table { width:100%; border-collapse:collapse; font-size:10.5pt; margin:0 0 8pt;
+  table-layout:fixed; }
+th, td { border:0.5pt solid #000; padding:2.5pt 5pt; vertical-align:middle;
+  text-indent:0; line-height:1.25; word-wrap:break-word; }
+th { background:#D9D9D9; text-align:center; font-weight:bold; }
+td.center { text-align:center; }
+td.left { text-align:left; }
+td.right { text-align:right; }
+tr { page-break-inside:avoid; }
+thead { display:table-header-group; }
+.cover-page { page-break-after:always; }
+.toc-page { page-break-after:always; }
+@media print {
+  body { background:#fff; padding:0; }
+  .page { box-shadow:none; margin:0; width:auto; min-height:0; padding:0; }
+}
+</style>
+</head>
+<body>
+<div class="page cover-page">
+<p class="subtitle cover-first">嵌入式系统课程设计</p>
+<h1 class="doc-title">白茶仓储环境监测系统</h1>
+<p class="subtitle">基于 ESP32-S3 的语音控制白茶仓储助手</p>
+<p class="cover-info">课程名称：嵌入式系统课程设计</p>
+<p class="cover-info">项目组号：第 29 组</p>
+<p class="cover-info">专业班级：电子信息工程（专升本）</p>
+<p class="cover-info">小组成员：＿＿＿＿＿＿＿＿＿＿</p>
+<p class="cover-info">指导教师：＿＿＿＿＿＿＿＿＿＿</p>
+<p class="cover-info">完成日期：2026 年 12 月</p>
+</div>
+<div class="page toc-page">
+<h2 class="toc-title">目　录</h2>
+<ul class="toc">
+<li><a href="#h1">1 项目概述</a>
+<ul>
+<li><a href="#h2">1.1 项目背景</a></li>
+<li><a href="#hkb">1.2 白茶仓储知识</a></li>
+<li><a href="#h3">1.3 设计目标</a></li>
+<li><a href="#h4">1.4 系统总体架构</a></li>
+<li><a href="#h5">1.5 主要功能</a></li>
+</ul>
+</li>
+<li><a href="#h6">2 硬件设计</a>
+<ul>
+<li><a href="#h7">2.1 器件选型</a></li>
+<li><a href="#h8">2.2 引脚分配</a></li>
+<li><a href="#h9">2.3 供电设计</a></li>
+</ul>
+</li>
+<li><a href="#h11">3 软件设计</a>
+<ul>
+<li><a href="#h12">3.1 软件架构</a></li>
+<li><a href="#h13">3.2 启动与运行流程</a></li>
+<li><a href="#h14">3.3 传感器与执行器驱动</a></li>
+<li><a href="#h15">3.4 MCP 工具接口</a></li>
+<li><a href="#h16">3.5 语音交互链路</a></li>
+</ul>
+</li>
+<li><a href="#h17">4 功能与操作说明</a>
+<ul>
+<li><a href="#h18">4.1 开机与联网</a></li>
+<li><a href="#h19">4.2 唤醒与语音指令</a></li>
+<li><a href="#h20">4.3 常见问题</a></li>
+</ul>
+</li>
+<li><a href="#h21">5 调试过程与问题分析</a>
+<ul>
+<li><a href="#h22">5.1 超声波测距方案取消</a></li>
+<li><a href="#h26">5.2 WiFi 发射引起的复位</a></li>
+</ul>
+</li>
+<li><a href="#h27">6 测试与验证</a>
+<ul>
+<li><a href="#h28">6.1 启动自检</a></li>
+<li><a href="#h29">6.2 功能测试</a></li>
+<li><a href="#h30">6.3 资源占用</a></li>
+</ul>
+</li>
+<li><a href="#h31">7 结论与改进方向</a>
+</li>
+<li><a href="#h32">附录A　分区表</a>
+</li>
+<li><a href="#h33">附录B　主要参数</a>
+</li>
+</ul>
+</div>
+<div class="page">
+<h2 id="h1">1 项目概述</h2>
+<h3 id="h2">1.1 项目背景</h3>
+<p>福鼎白茶讲究避光、防潮、少开门。当地存茶多用纸箱、陶罐或木柜，靠手感判断有没有受潮，仓门开合全凭记忆。本项目在茶仓里装一套语音终端：人不用碰设备，问一句就能知道仓内温湿度和光照，数据超标时能提醒。主控采用 ESP32-S3，软件基于开源项目 xiaozhi-esp32，语音唤醒、云端识别、音频编解码和 MCP 工具调用由框架提供，课程设计的工作量集中在外设驱动和业务逻辑上。</p>
+<h3 id="hkb">1.2 白茶仓储知识</h3>
+<p>白茶属微发酵茶，主产福建福鼎、政和等地，按采摘标准分为白毫银针、白牡丹、贡眉和寿眉。工艺上不炒不揉，只经萎凋和干燥，成茶性凉，存放后汤色转深、滋味转醇，民间有“一年茶、三年药、七年宝”的说法。</p>
+<p>仓储是白茶陈化的关键，影响因素主要有五个：温度、湿度、光照、气味和包装密封。温度以 20～25℃ 为宜，过高会加速氧化、香气散失；相对湿度应控制在 60% 以下，超过 60% 茶叶容易吸潮，霉变风险明显上升；仓储环境需要避光，光照会加快脂类氧化和色素降解；茶叶吸附性强，仓内不能存放樟脑、油漆等异味物品；包装多用铝箔复合袋加纸箱，长期存放可采用铝袋、塑料袋、纸箱三层包装，做到离墙离地。</p>
+<p>成品茶的含水率一般控制在 7% 以内。含水率偏高时，即使环境湿度不高，茶叶内部也会缓慢劣变；密封不严会让香气散失、含水率回升。南方回南天和梅雨季是存茶的高风险时段，需要除湿或把茶叶转入密封容器。</p>
+<p>陈化方面，白茶在存放过程中多酚类物质缓慢氧化，汤色由浅黄转橙黄、橙红，滋味由清鲜转醇和，逐步出现枣香、药香。存放三年以上通常称为老白茶。陈化效果取决于原料、含水率和仓储条件，并不是放得越久越好。</p>
+<p>本系统把上述经验固化成可执行的判断规则。check_storage 按相对湿度不超过 60%、温度 20～25℃ 评估存茶条件，湿度超标判为危险，温度偏离判为警告；check_sunlight 按光照百分比判断是否适合晒茶，70% 以上为充足，40%～70% 为一般，40% 以下为不足。这些规则来自福鼎白茶的常规仓储经验，用于日常提示，不替代专业检测。</p>
+
+<h3 id="h3">1.3 设计目标</h3>
+<p>系统需要完成三类任务。</p>
+<p>（1）语音交互：支持“你好小智”唤醒，接入云端大模型完成多轮对话。</p>
+<p>（2）环境监测：采集温度、湿度和光照，按白茶仓储条件给出是否适合存茶的判断。</p>
+<p>（3）本地提示：动作执行前蜂鸣提示。</p>
+<h3 id="h4">1.4 系统总体架构</h3>
+<p>系统分为四层。感知层由 DHT11 和光敏电阻组成，负责温湿度和光照采集；执行层为有源蜂鸣器，负责声音提示；主控层是 ESP32-S3，完成采样、显示驱动和音频编解码；服务层是小智云端，语音识别、对话生成和工具调度都在云端完成，指令以 MCP 工具调用的形式经 MQTT 下发到设备。</p>
+<p>一次完整交互的路径是：麦克风采集音频，AFE 前端做 VAD 和唤醒词检测，唤醒后把 Opus 编码的音频上传云端；云端完成识别和大模型推理，模型根据工具描述选择 get_status 一类的工具；设备执行后回传 JSON 结果，云端组织自然语言，用 TTS 播报。</p>
+<h3 id="h5">1.5 主要功能</h3>
+<p>系统实现的功能及对应实现方式见表1。</p>
+<p class="caption">表1　系统功能清单</p>
+<table><thead><tr><th class="center">功能</th><th class="center">实现方式</th><th class="center">说明</th></tr></thead><tbody><tr><td class="center">语音唤醒与对话</td><td class="left">AFE + WakeNet + 云端大模型</td><td class="left">唤醒词为“你好小智”</td></tr><tr><td class="center">温湿度采集</td><td class="left">DHT11 单总线</td><td class="left">数据缓存 10 秒</td></tr><tr><td class="center">光照采集</td><td class="left">光敏电阻 + ADC1_CH0</td><td class="left">输出 0～100%</td></tr><tr><td class="center">声音提示</td><td class="left">GPIO13 有源蜂鸣器</td><td class="left">执行前响 1 声</td></tr></tbody></table>
+<h2 id="h6">2 硬件设计</h2>
+<h3 id="h7">2.1 器件选型</h3>
+<p>整机采用面包板方案，主控为 ESP32-S3 开发板（QFN56 封装，16MB Flash，8MB PSRAM）。音频部分使用 INMP441 数字麦克风和 MAX98357 功放；显示使用 1.3 英寸 SH1106 OLED（128×64，I2C）；环境采集使用 DHT11 和 GL5528 光敏电阻；执行部分为有源蜂鸣器。主要器件见表2。</p>
+<p class="caption">表2　主要器件清单</p>
+<table><thead><tr><th class="center">器件</th><th class="center">型号/规格</th><th class="center">接口</th><th class="center">作用</th></tr></thead><tbody><tr><td class="center">主控</td><td class="left">ESP32-S3，16MB Flash，8MB PSRAM</td><td class="left">—</td><td class="left">采集、控制、联网</td></tr><tr><td class="center">麦克风</td><td class="left">INMP441</td><td class="left">I2S：WS4/SCK5/DIN6</td><td class="left">拾音</td></tr><tr><td class="center">功放</td><td class="left">MAX98357</td><td class="left">I2S：DOUT7/BCLK15/LRCK16</td><td class="left">驱动喇叭</td></tr><tr><td class="center">显示屏</td><td class="left">SH1106 128×64</td><td class="left">I2C：SDA41/SCL42</td><td class="left">界面显示</td></tr><tr><td class="center">温湿度</td><td class="left">DHT11</td><td class="left">单总线 GPIO21</td><td class="left">温度、湿度</td></tr><tr><td class="center">光照</td><td class="left">GL5528 光敏电阻</td><td class="left">ADC1_CH0（GPIO1）</td><td class="left">光照强度</td></tr><tr><td class="center">蜂鸣器</td><td class="left">有源蜂鸣器</td><td class="left">GPIO13</td><td class="left">声音提示</td></tr></tbody></table>
+<h3 id="h8">2.2 引脚分配</h3>
+<p>音频走 I2S 单工模式，麦克风和功放各占一组引脚；OLED 走 I2C；三个外设分别占用 GPIO21、GPIO1 和 GPIO13。引脚定义集中在 config.h，业务代码只引用宏名，换板时只改这一处。完整分配见表3。</p>
+<p class="caption">表3　引脚分配</p>
+<table><thead><tr><th class="center">功能</th><th class="center">GPIO</th><th class="center">类型</th><th class="center">备注</th></tr></thead><tbody><tr><td class="left">麦克风 WS/SCK/DIN</td><td class="center">4/5/6</td><td class="center">I2S 输入</td><td class="left">INMP441</td></tr><tr><td class="left">功放 DOUT/BCLK/LRCK</td><td class="center">7/15/16</td><td class="center">I2S 输出</td><td class="left">MAX98357</td></tr><tr><td class="left">OLED SDA/SCL</td><td class="center">41/42</td><td class="center">I2C</td><td class="left">SH1106</td></tr><tr><td class="left">DHT11 数据</td><td class="center">21</td><td class="center">单总线</td><td class="left">开漏，上拉</td></tr><tr><td class="left">光敏分压</td><td class="center">1</td><td class="center">ADC1_CH0</td><td class="left">12 位采样</td></tr><tr><td class="left">蜂鸣器</td><td class="center">13</td><td class="center">GPIO 输出</td><td class="left">高电平响</td></tr><tr><td class="left">BOOT 键</td><td class="center">0</td><td class="center">输入</td><td class="left">配网、对话</td></tr><tr><td class="left">触摸键</td><td class="center">47</td><td class="center">输入</td><td class="left">唤醒</td></tr><tr><td class="left">音量加/减</td><td class="center">40/39</td><td class="center">输入</td><td class="left">音量调节</td></tr><tr><td class="left">板载 LED</td><td class="center">48</td><td class="center">GPIO 输出</td><td class="left">状态指示</td></tr><tr><td class="left">示例灯</td><td class="center">18</td><td class="center">GPIO 输出</td><td class="left">MCP 演示</td></tr></tbody></table>
+<h3 id="h9">2.3 供电设计</h3>
+<p>整机由 USB 供电，DHT11、光敏分压电路和蜂鸣器统一接 3V3。这块板的 5V 引脚实测没有输出，调试时不要从 5V 取电。光敏电阻与 10kΩ 固定电阻串成分压，分压点接 GPIO1，暗处电压低、亮处电压高。</p>
+<p>WiFi 发射瞬间的电流冲峰会拉低 3V3，调试初期日志里出现过 Brownout 复位。软件把发射功率限制在 13dBm 并开启 modem sleep 后，复位没有再出现。</p>
+<h2 id="h11">3 软件设计</h2>
+<h3 id="h12">3.1 软件架构</h3>
+<p>固件基于 xiaozhi-esp32 2.2.6。board 层（bread-compact-wifi）负责音频 codec、OLED、按键和背光；Application 维护状态机，状态在 starting、activating、idle、connecting、listening、speaking 之间迁移；McpServer 保存工具表，通过 MQTT 接收云端调用；TeaStorage 是新增的业务模块，封装 DHT11、光敏电阻和蜂鸣器，并向 MCP 注册 8 个工具。</p>
+<p>业务代码集中在三个文件：tea_storage.h 定义类与成员，tea_storage.cc 实现驱动和工具，config.h 保存引脚宏；compact_wifi_board.cc 只负责按三个引脚实例化 TeaStorage。</p>
+<h3 id="h13">3.2 启动与运行流程</h3>
+<p>上电后依次完成：初始化 OLED 和 LVGL，初始化音频 codec，构造 TeaStorage（配置 DHT11、ADC 和蜂鸣器），注册 MCP 工具，连接 WiFi，检查 OTA 版本，连接 MQTT，激活完成后进入 idle，加载唤醒词模型并启动 AFE 检测。</p>
+<p>运行期间，wifi_tune 任务在联网后把发射功率降到 13dBm 并开启 modem sleep。</p>
+<h3 id="h14">3.3 传感器与执行器驱动</h3>
+<h4>3.3.1 DHT11 温湿度</h4>
+<p>单总线协议，GPIO21 配置为开漏输入输出。主机拉低总线至少 18ms 发起起始信号，释放后依次读取 40 位数据，以 45us 的高电平宽度区分 0 和 1。读取过程放在临界区，避免任务切换破坏时序。数据缓存 10 秒，连续两次校验失败则返回失败，界面显示“--”。</p>
+<h4>3.3.2 光敏电阻</h4>
+<p>光敏电阻与 10kΩ 固定电阻分压后接 GPIO1（ADC1_CH0），12 位采样、12dB 衰减，连续采 8 次取平均。原始值按标定区间线性换算成 0～100%：低于暗点记为 0，高于亮点记为 100，中间按比例插值，这样普通室内光和窗外日光就能拉开明显差距，不必再拿手电筒贴着照。暗点与亮点由 calibrate_light 工具现场标定，结果写入 NVS，断电不丢；未标定时默认区间取 120～2600。若发现遮光时百分比反而变大，调用 set_light_reverse 翻转方向。</p>
+<h4>3.3.3 蜂鸣器</h4>
+<p>有源蜂鸣器接 GPIO13，高电平响。指令执行前响 1 声，作为“指令已收到”的提示。</p>
+<h3 id="h15">3.4 MCP 工具接口</h3>
+<p>TeaStorage 向 MCP 注册 8 个工具，覆盖状态查询、环境评估、光照标定和提示音。工具描述直接决定大模型能否选对工具，因此每个描述都写明了触发场景和返回内容。工具清单见表5。</p>
+<p class="caption">表5　MCP 工具清单</p>
+<table><thead><tr><th class="center">工具名</th><th class="center">功能</th><th class="center">参数与返回</th></tr></thead><tbody><tr><td class="left">self.tea.get_status</td><td class="left">读取温度、湿度、光照</td><td class="left">无参数，返回 JSON</td></tr><tr><td class="left">self.tea.check_storage</td><td class="left">按白茶标准评估存茶条件</td><td class="left">返回结论与建议</td></tr><tr><td class="left">self.tea.check_sunlight</td><td class="left">判断日光是否适合晒茶</td><td class="left">返回光照百分比与建议</td></tr><tr><td class="left">self.tea.beep</td><td class="left">蜂鸣提示</td><td class="left">times 取 1～5</td></tr><tr><td class="left">self.tea.set_light_reverse</td><td class="left">校准光照方向</td><td class="left">reverse 为布尔值</td></tr><tr><td class="left">self.tea.calibrate_light</td><td class="left">标定光照暗点与亮点</td><td class="left">point 取 0、1、2</td></tr></tbody></table>
+<h3 id="h16">3.5 语音交互链路</h3>
+<p>唤醒词使用 wn9_nihaoxiaozhi_tts 模型，AFE 管线为 VAD(WebRTC) 加 WakeNet。检测到唤醒词后，设备从 idle 进入 connecting，再进入 listening，把音频编码上传；云端返回识别文本，大模型据此选择工具；工具执行结果回传后，云端生成回复并用 TTS 播报。</p>
+<h2 id="h17">4 功能与操作说明</h2>
+<h3 id="h18">4.1 开机与联网</h3>
+<p>首次开机若没有保存的 WiFi，设备进入配网模式，热点名以 Xiaozhi- 开头，手机连上后访问 192.168.4.1 填写 2.4G 网络信息。配网成功后自动连接并完成激活，屏幕进入待机界面。之后上电会自动重连。</p>
+<h3 id="h19">4.2 唤醒与语音指令</h3>
+<p>待机状态下说“你好小智”，听到提示音后再说指令。常用说法见表6。</p>
+<p class="caption">表6　常用语音指令</p>
+<table><thead><tr><th class="center">用户说法</th><th class="center">调用工具</th><th class="center">设备动作</th></tr></thead><tbody><tr><td class="left">“你好小智”</td><td class="left">—</td><td class="left">唤醒，进入聆听</td></tr><tr><td class="left">“仓里现在多少度”</td><td class="left">get_status</td><td class="left">播报温湿度与光照</td></tr><tr><td class="left">“适合存茶吗”</td><td class="left">check_storage</td><td class="left">按 60% 湿度、20～25℃ 判断</td></tr><tr><td class="left">“能晒茶吗”</td><td class="left">check_sunlight</td><td class="left">按光照百分比判断</td></tr><tr><td class="left">“标一下暗点”“标一下亮点”</td><td class="left">calibrate_light</td><td class="left">记录当前光照原始值</td></tr></tbody></table>
+<h3 id="h20">4.3 常见问题</h3>
+<p>调试和演示中遇到的典型现象及处理方式见表7。</p>
+<p class="caption">表7　常见问题与处理</p>
+<table><thead><tr><th class="center">现象</th><th class="center">可能原因</th><th class="center">处理</th></tr></thead><tbody><tr><td class="left">唤醒无反应</td><td class="left">未加载唤醒词模型</td><td class="left">检查 model 分区与 srmodels.bin</td></tr><tr><td class="left">屏幕不显示</td><td class="left">I2C 接线或型号配置错误</td><td class="left">检查 SDA41/SCL42 与 SH1106 选项</td></tr><tr><td class="left">光照百分比偏低</td><td class="left">未做标定或光敏被遮挡</td><td class="left">在暗处与强光下各标一次</td></tr><tr><td class="left">温湿度显示“--”</td><td class="left">DHT11 时序失败</td><td class="left">检查上拉与接线，等待下次采样</td></tr></tbody></table>
+<h2 id="h21">5 调试过程与问题分析</h2>
+<h3 id="h22">5.1 超声波测距方案取消</h3>
+<p>最初计划用 HC-SR04 实现人到自动开门：TRIG 发 10us 脉冲，读 ECHO 高电平时间换算距离。实测 ECHO 始终没有回波，换模块、换供电、放宽超时都没有改善。课程演示以语音交互为主，最终去掉超声波，改为纯语音触发，同时删除 get_presence 和 set_auto_door 两个工具，GPIO2 和 GPIO8 空出。</p>
+<h3 id="h26">5.2 WiFi 发射引起的复位</h3>
+<p>调试初期，联网瞬间偶发 Brownout 复位。把发射功率降到 13dBm 并开启 modem sleep 后未再复现。</p>
+<h2 id="h27">6 测试与验证</h2>
+<h3 id="h28">6.1 启动自检</h3>
+<p>正常上电的串口输出节选如下（摘自不同上电周期）。</p>
+
+<p class="log">I (388) TeaStorage: tea env monitor ready: dht=21 ldr=1 buzzer=13</p>
+<p class="log">I (4908) MODEL_LOADER: Successfully load srmodels</p>
+<p class="log">I (7138) Application: Activation done</p>
+<p class="log">I (7178) AFE_CONFIG: Set WakeNet Model: wn9_nihaoxiaozhi_tts</p>
+<p class="log">I (9968) Application: Wake word detected: 你好小智 (state: 3)</p>
+
+
+<p>其中第二行的数字是引脚号（DHT11 接 GPIO21，光敏接 GPIO1，蜂鸣器接 GPIO13），不是传感器读数。</p>
+<h3 id="h29">6.2 功能测试</h3>
+<p>按功能逐项测试，结果见表8。</p>
+<p class="caption">表8　功能测试结果</p>
+<table><thead><tr><th class="center">测试项</th><th class="center">方法</th><th class="center">结果</th></tr></thead><tbody><tr><td class="center">唤醒词</td><td class="left">说“你好小智”</td><td class="left">通过，日志出现 Wake word detected</td></tr><tr><td class="center">语音对话</td><td class="left">唤醒后提问</td><td class="left">通过，TTS 正常回复</td></tr><tr><td class="center">温湿度采集</td><td class="left">读取 get_status</td><td class="left">通过，数值稳定</td></tr><tr><td class="center">光照采集</td><td class="left">读取光照百分比</td><td class="left">通过，ADC 读数正常</td></tr><tr><td class="center">光照标定</td><td class="left">暗处与强光下各标一次</td><td class="left">通过，室内与窗外区分明显</td></tr><tr><td class="center">蜂鸣提示</td><td class="left">触发 beep</td><td class="left">通过，响 1 声</td></tr><tr><td class="center">配网</td><td class="left">首次上电配置 WiFi</td><td class="left">通过，热点与 192.168.4.1 正常</td></tr></tbody></table>
+<h3 id="h30">6.3 资源占用</h3>
+<p>固件 xiaozhi.bin 为 2,671,456 字节，ota_0 分区 3,584KB，余量 27%；srmodels.bin 291,044 字节；assets 镜像 563,468 字节。运行时空闲 SRAM 约 12 万字节，历史最低约 11 万字节；PSRAM 共 8MB。</p>
+<h2 id="h31">7 结论与改进方向</h2>
+<p>系统完成了语音唤醒、多轮对话、温湿度监测、光照监测与晒茶建议、蜂鸣提示五项功能，8 个 MCP 工具全部注册可用。语音链路在串口日志中得到验证：一句话说完后，设备完成识别、工具调用与 TTS 播报，延迟在两秒左右。</p>
+<p>目前的不足集中在两处：DHT11 的精度为 ±2℃、±5%RH，只适合趋势判断，不适合严格计量；光敏电阻的绝对读数受分压电阻和安装位置影响，换环境后需要重新标定暗点与亮点。</p>
+<p>后续改进有三个方向：把 DHT11 换成 SHT30 提高温湿度精度；增加一路继电器控制除湿机或风扇，把“提醒”变成“自动调节”；把标定数据与历史曲线存到云端，做长期仓储记录。</p>
+<h2 id="h32">附录A　分区表</h2>
+<p>16MB Flash 采用双 OTA 加独立模型分区的布局，具体见表9。</p>
+<p class="caption">表9　分区表（16MB Flash）</p>
+<table><thead><tr><th class="center">分区</th><th class="center">类型</th><th class="center">偏移</th><th class="center">大小</th><th class="center">用途</th></tr></thead><tbody><tr><td class="center">nvs</td><td class="center">data</td><td class="center">0x9000</td><td class="center">16KB</td><td class="left">WiFi 凭据与参数</td></tr><tr><td class="center">otadata</td><td class="center">data</td><td class="center">0xD000</td><td class="center">8KB</td><td class="left">OTA 启动选择</td></tr><tr><td class="center">phy_init</td><td class="center">data</td><td class="center">0xF000</td><td class="center">4KB</td><td class="left">射频校准</td></tr><tr><td class="center">model</td><td class="center">data</td><td class="center">0x10000</td><td class="center">960KB</td><td class="left">唤醒词模型</td></tr><tr><td class="center">ota_0</td><td class="center">app</td><td class="center">0x100000</td><td class="center">3584KB</td><td class="left">应用固件</td></tr><tr><td class="center">ota_1</td><td class="center">app</td><td class="center">0x480000</td><td class="center">3584KB</td><td class="left">OTA 备用</td></tr><tr><td class="center">assets</td><td class="center">data</td><td class="center">0x800000</td><td class="center">8MB</td><td class="left">字体与提示音</td></tr></tbody></table>
+<h2 id="h33">附录B　主要参数</h2>
+<p>固件版本 2.2.6；唤醒词模型 wn9_nihaoxiaozhi_tts；光照采样 12 位、12dB 衰减，连续 8 次取平均，默认标定区间 120～2600，标定结果存于 NVS；WiFi 发射功率 13dBm；烧录偏移为 0x0 引导程序、0x8000 分区表、0xD000 OTA 数据、0x10000 唤醒词模型、0x100000 应用固件、0x800000 资源镜像。</p>
+</div>
+</body>
+</html>

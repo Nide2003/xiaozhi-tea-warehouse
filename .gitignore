@@ -1,0 +1,35 @@
+tmp/
+components/
+managed_components/
+build/
+dist/
+.vscode/
+.devcontainer/
+sdkconfig.old
+sdkconfig
+dependencies.lock
+.env
+releases/
+main/assets/lang_config.h
+main/mmap_generate_emoji.h
+.DS_Store
+.cache
+*.pyc
+*.bin
+mmap_generate_*.h
+.clangd
+
+# ---- 智能茶仓项目补充忽略规则 ----
+# 运行日志与调试输出（含 Wi-Fi 热点名/MAC/局域网 IP，不入库）
+*.log
+boot_log*.txt
+live_log*.txt
+live_wake*.txt
+build_log*.txt
+flash_log*.txt
+capture_log*.txt
+# 编译产物与配置
+sdkconfig*
+# 课设报告与报告素材（含组员信息，不入库）
+*.doc
+report_assets/

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>白茶仓储环境监测系统 使用手册</title>
+<style>
+@page { size: A4; margin: 2.5cm; }
+* { box-sizing: border-box; }
+body { margin:0; padding:24px 0; background:#e9e9e9; color:#000;
+  font-family:"宋体", SimSun, "Songti SC", serif; font-size:12pt; line-height:1.5; }
+.page { width:21cm; min-height:29.7cm; margin:0 auto 20px; padding:2.5cm;
+  background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.15); }
+p { margin:0; text-indent:2em; text-align:justify; }
+h1.doc-title { font-family:"黑体", SimHei, sans-serif; font-size:18pt; font-weight:bold;
+  text-align:center; margin:0 0 18pt; }
+p.subtitle { text-indent:0; text-align:center; font-family:"楷体", KaiTi, serif;
+  font-size:12pt; margin:0 0 12pt; }
+p.cover-first { margin-top:130pt; font-size:16pt; }
+p.cover-info { text-indent:0; text-align:center; font-size:14pt; margin:4pt 0; }
+h2 { font-family:"黑体", SimHei, sans-serif; font-size:16pt; font-weight:bold;
+  margin:14pt 0 6pt; page-break-after:avoid; }
+h3 { font-family:"黑体", SimHei, sans-serif; font-size:14pt; font-weight:bold;
+  margin:11pt 0 5pt; page-break-after:avoid; }
+h2.toc-title { text-align:center; margin:0 0 12pt; }
+ul.toc { list-style:none; padding-left:0; margin:0; }
+ul.toc ul { list-style:none; padding-left:2em; margin:2pt 0 6pt; }
+ul.toc li { margin:3pt 0; text-indent:0; }
+p.caption { text-indent:0; text-align:center; font-size:10.5pt; margin:6pt 0 3pt;
+  page-break-after:avoid; }
+table { width:100%; border-collapse:collapse; font-size:10.5pt; margin:0 0 8pt;
+  table-layout:fixed; }
+th, td { border:0.5pt solid #000; padding:2.5pt 5pt; vertical-align:middle;
+  text-indent:0; line-height:1.25; word-wrap:break-word; }
+th { background:#D9D9D9; text-align:center; font-weight:bold; }
+td.center { text-align:center; }
+td.left { text-align:left; }
+tr { page-break-inside:avoid; }
+thead { display:table-header-group; }
+figure { margin:8pt 0 10pt; text-align:center; page-break-inside:avoid; }
+figure svg { width:100%; height:auto; }
+figcaption { font-size:10.5pt; margin-top:4pt; text-indent:0; }
+div.shot { border:0.8pt dashed #888; background:#fafafa; height:5.6cm;
+  display:flex; align-items:center; justify-content:center; color:#666;
+  font-size:10.5pt; }
+ol.steps, ul.plain { margin:0 0 8pt; padding-left:2em; }
+ol.steps li, ul.plain li { margin:3pt 0; line-height:1.5; }
+.cover-page { page-break-after:always; }
+.toc-page { page-break-after:always; }
+@media print {
+  body { background:#fff; padding:0; }
+  .page { box-shadow:none; margin:0; width:auto; min-height:0; padding:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="page cover-page">
+<p class="subtitle cover-first">嵌入式系统课程设计</p>
+<h1 class="doc-title">白茶仓储环境监测系统</h1>
+<p class="subtitle">使用手册</p>
+<p class="cover-info">课程名称：嵌入式系统课程设计</p>
+<p class="cover-info">项目组号：第 29 组</p>
+<p class="cover-info">设备型号：ESP32-S3 语音终端</p>
+<p class="cover-info">编写日期：2026 年 12 月</p>
+</div>
+
+<div class="page toc-page">
+<h2 class="toc-title">目　录</h2>
+<ul class="toc">
+<li>1　产品概述</li>
+<li>2　部件与接线</li>
+<li>3　首次使用</li>
+<li>4　语音操作</li>
+<li>5　屏幕与提示音</li>
+<li>6　光照标定</li>
+<li>7　常见问题</li>
+<li>8　维护与注意事项</li>
+<li>附录　技术参数</li>
+</ul>
+</div>
+
+<div class="page">
+<h2>1　产品概述</h2>
+<p>白茶仓储环境监测系统是一台放在茶仓里的语音终端。它测量仓内的温度、湿度和光照，按福鼎白茶的仓储标准判断环境是否适合存茶，并用一句口语化的回答告诉你结果。使用者不需要看仪表、也不需要掏手机，说一句话就能查。</p>
+
+<h3>1.1　能做什么</h3>
+<p>设备共有五项功能，见表 1。</p>
+<p class="caption">表 1　功能清单</p>
+<table>
+<thead><tr><th style="width:26%">功能</th><th style="width:36%">怎么说</th><th style="width:38%">设备反应</th></tr></thead>
+<tbody>
+<tr><td class="center">状态查询</td><td class="left">“仓里现在怎么样”</td><td class="left">播报温度、湿度、光照百分比</td></tr>
+<tr><td class="center">存茶判断</td><td class="left">“现在适合存茶吗”</td><td class="left">按湿度≤60%、20～25℃ 给结论</td></tr>
+<tr><td class="center">晒茶判断</td><td class="left">“现在能晒茶吗”</td><td class="left">按光照百分比给“充足／一般／不足”</td></tr>
+<tr><td class="center">数据屏</td><td class="left">“把数据贴屏幕上”</td><td class="left">OLED 显示四行数据，15 秒后自动返回</td></tr>
+<tr><td class="center">声音提示</td><td class="left">“响三声”</td><td class="left">蜂鸣器响对应次数</td></tr>
+</tbody>
+</table>
+
+<h3>1.2　适用场景</h3>
+<p>适合家庭茶仓、小作坊的成品茶存放间，也适合作为课程演示设备。设备工作在室内，靠 USB 供电，不需要额外的路由器布线，连上家里的 2.4G WiFi 即可。</p>
+
+<h2>2　部件与接线</h2>
+<h3>2.1　整机组成</h3>
+<p>整机装在面包板上，主控为 ESP32-S3 开发板，外接三路传感器与一路提示音，另配麦克风、功放和显示屏。主要部件见表 2。</p>
+<p class="caption">表 2　部件清单</p>
+<table>
+<thead><tr><th style="width:22%">部件</th><th style="width:30%">规格</th><th style="width:48%">作用</th></tr></thead>
+<tbody>
+<tr><td class="center">主控板</td><td class="left">ESP32-S3，16MB Flash，8MB PSRAM</td><td class="left">采集、联网、语音处理</td></tr>
+<tr><td class="center">麦克风</td><td class="left">INMP441 数字麦克风</td><td class="left">拾音，唤醒与对话</td></tr>
+<tr><td class="center">功放</td><td class="left">MAX98357</td><td class="left">驱动喇叭放音</td></tr>
+<tr><td class="center">显示屏</td><td class="left">1.3 寸 OLED，SH1106，128×64</td><td class="left">显示对话与数据</td></tr>
+<tr><td class="center">温湿度</td><td class="left">DHT11</td><td class="left">温度、相对湿度</td></tr>
+<tr><td class="center">光照</td><td class="left">GL5528 光敏电阻 + 10kΩ 电阻</td><td class="left">光照强度</td></tr>
+<tr><td class="center">蜂鸣器</td><td class="left">有源蜂鸣器</td><td class="left">提示音</td></tr>
+</tbody>
+</table>
+
+<figure>
+<div class="shot">此处插入实拍图：整机正面，设备摆在茶罐旁</div>
+<figcaption>图 1　整机外观</figcaption>
+</figure>
+
+<h3>2.2　接线表</h3>
+<p>所有外设统一使用 3V3 供电。这块开发板的 5V 引脚实测没有输出，接线时不要从 5V 取电。引脚定义集中在 <code>config.h</code>，改板时只改这一处。</p>
+<p class="caption">表 3　引脚分配</p>
+<table>
+<thead><tr><th style="width:26%">外设</th><th style="width:22%">引脚</th><th style="width:22%">接到</th><th style="width:30%">备注</th></tr></thead>
+<tbody>
+<tr><td class="left">DHT11</td><td class="center">1 脚 VCC</td><td class="center">3V3</td><td class="left">正面朝自己、引脚朝下</td></tr>
+<tr><td class="left">DHT11</td><td class="center">2 脚 DATA</td><td class="center">GPIO21</td><td class="left">建议并 10kΩ 上拉到 3V3</td></tr>
+<tr><td class="left">DHT11</td><td class="center">3 脚 NC</td><td class="center">悬空</td><td class="left">不接</td></tr>
+<tr><td class="left">DHT11</td><td class="center">4 脚 GND</td><td class="center">GND</td><td class="left">不可与 VCC 接反</td></tr>
+<tr><td class="left">光敏电阻</td><td class="center">一端</td><td class="center">3V3</td><td class="left">无极性</td></tr>
+<tr><td class="left">光敏电阻</td><td class="center">另一端</td><td class="center">GPIO1</td><td class="left">与 10kΩ 电阻相连</td></tr>
+<tr><td class="left">10kΩ 电阻</td><td class="center">另一端</td><td class="center">GND</td><td class="left">分压下臂</td></tr>
+<tr><td class="left">蜂鸣器</td><td class="center">VCC / GND</td><td class="center">3V3 / GND</td><td class="left">有源模块三针</td></tr>
+<tr><td class="left">蜂鸣器</td><td class="center">I/O</td><td class="center">GPIO13</td><td class="left">高电平响</td></tr>
+<tr><td class="left">INMP441</td><td class="center">VDD / GND</td><td class="center">3V3 / GND</td><td class="left">L/R 接 GND 选左声道</td></tr>
+<tr><td class="left">INMP441</td><td class="center">WS / SCK / SD</td><td class="center">GPIO4 / 5 / 6</td><td class="left">I2S 输入</td></tr>
+<tr><td class="left">MAX98357</td><td class="center">VIN / GND</td><td class="center">3V3 / GND</td><td class="left">不要接 5V</td></tr>
+<tr><td class="left">MAX98357</td><td class="center">LRC / BCLK / DIN</td><td class="center">GPIO16 / 15 / 7</td><td class="left">I2S 输出</td></tr>
+<tr><td class="left">OLED</td><td class="center">VCC / GND</td><td class="center">3V3 / GND</td><td class="left">SH1106</td></tr>
+<tr><td class="left">OLED</td><td class="center">SDA / SCL</td><td class="center">GPIO41 / 42</td><td class="left">I2C</td></tr>
+<tr><td class="left">按键</td><td class="center">BOOT</td><td class="center">GPIO0</td><td class="left">短按开始对话</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="SimHei, sans-serif" font-size="15">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="310" y="120" width="280" height="100" fill="#eee" stroke="#000" stroke-width="2"/>
+<text x="450" y="165" text-anchor="middle" font-size="18">ESP32-S3</text>
+<text x="450" y="192" text-anchor="middle" font-size="13">GPIO21 / GPIO1 / GPIO13</text>
+
+<rect x="40" y="30" width="150" height="60" fill="#fff" stroke="#000"/>
+<text x="115" y="67" text-anchor="middle">DHT11</text>
+<line x1="190" y1="60" x2="310" y2="140" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="215" y="88" font-size="13">DATA→21，VCC→3V3</text>
+
+<rect x="40" y="250" width="150" height="60" fill="#fff" stroke="#000"/>
+<text x="115" y="287" text-anchor="middle">光敏 + 10k</text>
+<line x1="190" y1="280" x2="310" y2="200" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="200" y="255" font-size="13">分压中点→GPIO1</text>
+
+<rect x="710" y="250" width="150" height="60" fill="#fff" stroke="#000"/>
+<text x="785" y="287" text-anchor="middle">蜂鸣器</text>
+<line x1="590" y1="200" x2="710" y2="280" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="600" y="255" font-size="13">I/O→13，VCC→3V3</text>
+
+<rect x="710" y="30" width="150" height="60" fill="#fff" stroke="#000"/>
+<text x="785" y="67" text-anchor="middle">OLED / 音频</text>
+<line x1="590" y1="140" x2="710" y2="60" stroke="#000" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="600" y="110" font-size="13">41/42、4/5/6、7/15/16</text>
+</svg>
+<figcaption>图 2　外设连接框图（所有模块的 VCC 均接 3V3，GND 共地）</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" font-family="SimHei, sans-serif" font-size="15">
+<defs><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 z" fill="#000"/></marker></defs>
+<line x1="450" y1="30" x2="450" y2="70" stroke="#000" stroke-width="1.5"/>
+<text x="462" y="45" font-size="14">3V3</text>
+<rect x="390" y="70" width="120" height="55" fill="#fff" stroke="#000"/>
+<text x="450" y="105" text-anchor="middle">光敏电阻</text>
+<line x1="450" y1="125" x2="450" y2="160" stroke="#000" stroke-width="1.5"/>
+<circle cx="450" cy="160" r="4" fill="#000"/>
+<line x1="450" y1="160" x2="700" y2="160" stroke="#000" stroke-width="1.5" marker-end="url(#b)"/>
+<text x="560" y="150" font-size="14">接 GPIO1（ADC1_CH0）</text>
+<line x1="450" y1="160" x2="450" y2="190" stroke="#000" stroke-width="1.5"/>
+<rect x="390" y="190" width="120" height="40" fill="#fff" stroke="#000"/>
+<text x="450" y="216" text-anchor="middle">10kΩ</text>
+<line x1="450" y1="230" x2="450" y2="235" stroke="#000" stroke-width="1.5"/>
+<text x="470" y="238" font-size="14">GND</text>
+</svg>
+<figcaption>图 3　光敏分压接法：亮时阻值变小，GPIO1 电压升高</figcaption>
+</figure>
+
+<h2>3　首次使用</h2>
+<h3>3.1　上电</h3>
+<p>用 USB 线把设备接到 5V 充电头或电脑 USB 口，屏幕点亮即表示上电成功。首次上电会看到开机画面，约十秒后进入待机。</p>
+
+<h3>3.2　配网</h3>
+<p>设备第一次使用需要连 WiFi，步骤见表 4。只支持 2.4G 网络，5G 热点连不上。</p>
+<p class="caption">表 4　配网步骤</p>
+<table>
+<thead><tr><th style="width:10%">步骤</th><th style="width:50%">操作</th><th style="width:40%">现象</th></tr></thead>
+<tbody>
+<tr><td class="center">1</td><td class="left">手机连接以 Xiaozhi- 开头的热点</td><td class="left">无需密码</td></tr>
+<tr><td class="center">2</td><td class="left">浏览器打开 192.168.4.1</td><td class="left">出现配网页面</td></tr>
+<tr><td class="center">3</td><td class="left">选择家里的 2.4G WiFi 并输入密码</td><td class="left">保存后设备自动重启</td></tr>
+<tr><td class="center">4</td><td class="left">等待屏幕显示待机</td><td class="left">表示联网与激活完成</td></tr>
+</tbody>
+</table>
+
+<h3>3.3　开始对话</h3>
+<p>待机状态下有两种方式进入对话：说唤醒词“你好小智”，或者短按一下 BOOT 键。听到提示音后就可以提问，说完设备会自动断句并回答。</p>
+
+<figure>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="SimHei, sans-serif" font-size="15">
+<defs><marker id="c" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="60" y="30" width="160" height="55" fill="#eee" stroke="#000"/>
+<text x="140" y="65" text-anchor="middle">待机</text>
+<line x1="220" y1="57" x2="320" y2="57" stroke="#000" stroke-width="1.5" marker-end="url(#c)"/>
+<text x="228" y="45" font-size="13">说唤醒词 / 按 BOOT</text>
+<rect x="320" y="30" width="160" height="55" fill="#eee" stroke="#000"/>
+<text x="400" y="65" text-anchor="middle">聆听</text>
+<line x1="480" y1="57" x2="580" y2="57" stroke="#000" stroke-width="1.5" marker-end="url(#c)"/>
+<text x="486" y="45" font-size="13">说话</text>
+<rect x="580" y="30" width="160" height="55" fill="#eee" stroke="#000"/>
+<text x="660" y="65" text-anchor="middle">识别与思考</text>
+<line x1="660" y1="85" x2="660" y2="140" stroke="#000" stroke-width="1.5" marker-end="url(#c)"/>
+<rect x="580" y="140" width="160" height="55" fill="#eee" stroke="#000"/>
+<text x="660" y="175" text-anchor="middle">播报结果</text>
+<line x1="580" y1="167" x2="480" y2="167" stroke="#000" stroke-width="1.5" marker-end="url(#c)"/>
+<rect x="320" y="140" width="160" height="55" fill="#eee" stroke="#000"/>
+<text x="400" y="175" text-anchor="middle">可继续追问</text>
+<line x1="320" y1="167" x2="220" y2="167" stroke="#000" stroke-width="1.5" marker-end="url(#c)"/>
+<rect x="60" y="140" width="160" height="55" fill="#eee" stroke="#000"/>
+<text x="140" y="175" text-anchor="middle">回到待机</text>
+<text x="450" y="250" text-anchor="middle" font-size="13">十秒无操作自动回到待机，唤醒词随时可再次打断</text>
+</svg>
+<figcaption>图 4　一次完整交互的流程</figcaption>
+</figure>
+
+<h2>4　语音操作</h2>
+<h3>4.1　常用说法</h3>
+<p>同一个意思可以换着说，设备按语义判断，不要求一字不差。常用说法见表 5。</p>
+<p class="caption">表 5　常用语音指令</p>
+<table>
+<thead><tr><th style="width:40%">可以这样说</th><th style="width:30%">设备动作</th><th style="width:30%">返回内容</th></tr></thead>
+<tbody>
+<tr><td class="left">仓里现在怎么样 / 多少度</td><td class="left">读温湿度与光照</td><td class="left">三个数值</td></tr>
+<tr><td class="left">适合存茶吗 / 存茶安不安全</td><td class="left">按仓储标准评估</td><td class="left">结论加一句建议</td></tr>
+<tr><td class="left">能晒茶吗 / 太阳够不够</td><td class="left">按光照百分比判断</td><td class="left">充足／一般／不足</td></tr>
+<tr><td class="left">把数据贴屏幕上</td><td class="left">OLED 切到数据屏</td><td class="left">四行数据，15 秒</td></tr>
+<tr><td class="left">响三声</td><td class="left">蜂鸣器鸣叫</td><td class="left">对应次数</td></tr>
+<tr><td class="left">标一下暗点 / 标一下亮点</td><td class="left">记录当前光照原始值</td><td class="left">确认并保存</td></tr>
+</tbody>
+</table>
+
+<h3>4.2　三个典型场景</h3>
+<p>（1）日常查看。问“仓里现在怎么样”，设备回答“暖暖的呀，二十四度、湿度五十五，干干爽爽”。</p>
+<p>（2）梅雨季防潮。湿度超过 60% 时问“适合存茶吗”，设备会提示盖好盖子、放干燥剂。</p>
+<p>（3）晒茶前确认。问“能晒茶吗”，光照不足时它会劝你别晒，避免阴天摊茶反而返潮。</p>
+
+<h2>5　屏幕与提示音</h2>
+<h3>5.1　数据屏</h3>
+<p>说“把数据贴屏幕上”，OLED 切换成四行数据，十五秒后自动回到对话界面。</p>
+<p class="caption">表 6　数据屏内容</p>
+<table>
+<thead><tr><th style="width:20%">行</th><th style="width:30%">内容</th><th style="width:50%">说明</th></tr></thead>
+<tbody>
+<tr><td class="center">第一行</td><td class="left">温度 24.5C</td><td class="left">DHT11 读数，精度 ±2℃</td></tr>
+<tr><td class="center">第二行</td><td class="left">湿度 55%</td><td class="left">相对湿度，看趋势即可</td></tr>
+<tr><td class="center">第三行</td><td class="left">光照 62%</td><td class="left">标定后的百分比</td></tr>
+<tr><td class="center">第四行</td><td class="left">存茶 适宜</td><td class="left">湿度≤60% 且 20～25℃ 时为适宜</td></tr>
+</tbody>
+</table>
+
+<figure>
+<div class="shot">此处插入实拍图：OLED 数据屏界面</div>
+<figcaption>图 5　数据屏界面</figcaption>
+</figure>
+
+<h3>5.2　提示音含义</h3>
+<p>蜂鸣器只做简单提示：进入对话响一声，开始执行指令前响一声。连续短促的多声一般表示指令没有被识别，重新说一遍即可。</p>
+
+<h2>6　光照标定</h2>
+<p>光敏电阻的绝对读数受电阻误差和安装位置影响，出厂默认区间只能粗略参考。搬到新环境后建议标定一次，标定值保存在设备里，断电不丢。</p>
+<ol class="steps">
+<li>用手完全捂住光敏电阻，说“标一下暗点”。</li>
+<li>把设备拿到窗边或太阳下，避免阴影遮挡，说“标一下亮点”。</li>
+<li>问一句“能晒茶吗”，确认室内与窗边的判断有明显区别。</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="SimHei, sans-serif" font-size="15">
+<defs><marker id="d" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+<path d="M0,0 L9,4.5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="30" y="40" width="170" height="80" fill="#fff" stroke="#000"/>
+<text x="115" y="75" text-anchor="middle">捂住光敏</text>
+<text x="115" y="100" text-anchor="middle" font-size="13">说“标一下暗点”</text>
+<line x1="200" y1="80" x2="300" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#d)"/>
+<rect x="300" y="40" width="170" height="80" fill="#fff" stroke="#000"/>
+<text x="385" y="75" text-anchor="middle">记录暗点</text>
+<text x="385" y="100" text-anchor="middle" font-size="13">对应 0%</text>
+<line x1="470" y1="80" x2="570" y2="80" stroke="#000" stroke-width="1.5" marker-end="url(#d)"/>
+<rect x="570" y="40" width="180" height="80" fill="#fff" stroke="#000"/>
+<text x="660" y="75" text-anchor="middle">拿到太阳下</text>
+<text x="660" y="100" text-anchor="middle" font-size="13">说“标一下亮点”</text>
+<line x1="660" y1="120" x2="660" y2="170" stroke="#000" stroke-width="1.5" marker-end="url(#d)"/>
+<rect x="560" y="170" width="200" height="60" fill="#eee" stroke="#000"/>
+<text x="660" y="206" text-anchor="middle">写入设备，断电不丢</text>
+<text x="300" y="205" text-anchor="middle" font-size="13">两次之间的读数按比例换算成 0～100%</text>
+</svg>
+<figcaption>图 6　光照标定的两步流程</figcaption>
+</figure>
+
+<h2>7　常见问题</h2>
+<p class="caption">表 7　故障排查</p>
+<table>
+<thead><tr><th style="width:30%">现象</th><th style="width:35%">可能原因</th><th style="width:35%">处理办法</th></tr></thead>
+<tbody>
+<tr><td class="left">喊唤醒词没反应</td><td class="left">唤醒词与设备加载的模型不一致，或麦克风未接好</td><td class="left">核对待机日志里的 WakeNet 模型名；检查 INMP441 的 L/R 是否接地</td></tr>
+<tr><td class="left">按 BOOT 也没反应</td><td class="left">设备未进入系统，或供电不足</td><td class="left">换 USB 口或充电头，重插一次</td></tr>
+<tr><td class="left">温湿度显示“--”</td><td class="left">DHT11 时序失败</td><td class="left">检查 GPIO21 接线与 10kΩ 上拉，等待下一次采样</td></tr>
+<tr><td class="left">光照百分比一直是 0</td><td class="left">分压接错或未标定</td><td class="left">确认 3V3—光敏—GPIO1—10k—GND 的顺序，再标定暗点与亮点</td></tr>
+<tr><td class="left">屋里也提示可以晒茶</td><td class="left">亮点标定值偏低</td><td class="left">在真正的太阳下标一次亮点</td></tr>
+<tr><td class="left">屏幕不亮</td><td class="left">I2C 接线或型号选错</td><td class="left">检查 SDA41/SCL42，确认固件选的是 SH1106 128×64</td></tr>
+<tr><td class="left">有画面没声音</td><td class="left">功放供电或喇叭接线</td><td class="left">MAX98357 的 VIN 接 3V3，喇叭两端不要接地</td></tr>
+</tbody>
+</table>
+
+<h2>8　维护与注意事项</h2>
+<ul class="plain">
+<li>DHT11 不能沾水，也不要用手指按压感湿窗口，否则读数会长时间偏高。</li>
+<li>光敏电阻的引线较细，插拔时捏住引脚根部，别拽线。</li>
+<li>设备只支持 2.4G WiFi，换路由器后需要重新配网。</li>
+<li>长期不用时拔掉 USB，避免电池类充电宝持续供电。</li>
+<li>茶仓内湿度长期高于 70% 时，建议给设备加一个简单的防潮罩，主板本身不防水。</li>
+</ul>
+
+<h2>附录　技术参数</h2>
+<p class="caption">表 8　主要技术参数</p>
+<table>
+<thead><tr><th style="width:30%">项目</th><th style="width:70%">参数</th></tr></thead>
+<tbody>
+<tr><td class="left">主控</td><td class="left">ESP32-S3，16MB Flash，8MB PSRAM，WiFi 2.4G</td></tr>
+<tr><td class="left">供电</td><td class="left">USB 5V 输入，外设统一 3V3</td></tr>
+<tr><td class="left">温度测量</td><td class="left">0～50℃，精度 ±2℃</td></tr>
+<tr><td class="left">湿度测量</td><td class="left">20%～90%RH，精度 ±5%RH</td></tr>
+<tr><td class="left">光照测量</td><td class="left">12 位 ADC，标定后输出 0～100%</td></tr>
+<tr><td class="left">显示</td><td class="left">SH1106，128×64，I2C</td></tr>
+<tr><td class="left">交互方式</td><td class="left">语音唤醒、语音对话、BOOT 键</td></tr>
+<tr><td class="left">存储</td><td class="left">标定值存于 NVS，掉电不丢</td></tr>
+</tbody>
+</table>
+</div>
+
+</body>
+</html>
